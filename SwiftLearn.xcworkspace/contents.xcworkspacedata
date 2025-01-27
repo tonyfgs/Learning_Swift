@@ -2,15 +2,15 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "absolute:/Users/tonyfages/Console/Console.xcodeproj">
+      location = "group:MyTool">
    </FileRef>
    <FileRef
-      location = "absolute:/Users/tonyfages/Modele">
+      location = "group:Console/Console.xcodeproj">
    </FileRef>
    <FileRef
-      location = "absolute:/Users/tonyfages/FourInRow/FourInRow.xcodeproj">
+      location = "group:Modele">
    </FileRef>
    <FileRef
-      location = "group:../Modele.xctestplan">
+      location = "group:FourInRow/FourInRow.xcodeproj">
    </FileRef>
 </Workspace>
