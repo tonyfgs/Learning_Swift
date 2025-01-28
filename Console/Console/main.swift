@@ -7,7 +7,7 @@
 
 import Foundation
 import Modele
-
+import Extension
 
 
 func testInitGrid(rowCount: Int, columnCount: Int){

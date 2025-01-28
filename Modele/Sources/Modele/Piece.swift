@@ -7,19 +7,9 @@
 
 import Foundation
 
-public struct Piece: CustomStringConvertible {
+public struct Piece {
     
-    public var description: String {
-        switch self.owner {
-        case .none:
-                return "⚪️"
-        case .player1:
-                return "🔴"
-        case .player2:
-            return "🟡"
-            }
-        }
-    
+   
     public var owner : Owner
     
 

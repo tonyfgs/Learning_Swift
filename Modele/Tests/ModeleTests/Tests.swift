@@ -2,6 +2,7 @@
 //  1_TP-Test.swift
 import Testing
 @testable import Modele
+import Extension
 //
 //  Created by Fages Tony  on 21/01/2025.
 //
@@ -262,7 +263,6 @@ let columnsFIR: Int = 6
             return
         }
         
-        print(board)
         
         var result: GameResult = rulesFIR.checkGameState(move: .init(column: 1, row: 1, owner: .player1), board: board)
         #expect(result == .inProgress)
@@ -271,10 +271,11 @@ let columnsFIR: Int = 6
         board.insertPieceSpeficCell(row: 0, column: 1, owner: Owner.player1)
         board.insertPieceSpeficCell(row: 0, column: 2, owner: Owner.player1)
 
+        
         result = rulesFIR.checkGameState(move: .init(column: 3, row: 0, owner: .player1), board: board)
         #expect(result == .win)
         
-        
+
         for row in (0..<rowsFIR) {
             for column in (0..<columnsFIR) {
                 board.insertPieceSpeficCell(row: row, column: column, owner: Owner.player1)

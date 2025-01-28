@@ -7,7 +7,8 @@
 
 import Foundation
 
-public struct Board : CustomStringConvertible {
+
+public struct Board {
 
 
     public var rows: Int
@@ -45,25 +46,6 @@ public struct Board : CustomStringConvertible {
        
             grid[row][column] = value
         }
-    }
-
-
-    
-
-    public var description: String {
-        
-        get {
-            var currentcase: String = ""
-            
-            for e in grid {
-                for c in e {
-                    currentcase.append(c.description + " ")
-                }
-                currentcase.append("\n")
-             }
-            return currentcase
-        }
-       
     }
     
     public mutating func insertPiece(column: Int, owner: Owner) {
@@ -201,5 +183,6 @@ public struct Board : CustomStringConvertible {
     
     
 }
+
 
 

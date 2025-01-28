@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0912FE612D2DB8AB007CE5FF /* Modele in Frameworks */ = {isa = PBXBuildFile; productRef = 0912FE602D2DB8AB007CE5FF /* Modele */; };
+		09AAB7922D49528F00B0F9FC /* Extension in Frameworks */ = {isa = PBXBuildFile; productRef = 09AAB7912D49528F00B0F9FC /* Extension */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -39,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				09AAB7922D49528F00B0F9FC /* Extension in Frameworks */,
 				0912FE612D2DB8AB007CE5FF /* Modele in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -91,6 +93,7 @@
 			name = Console;
 			packageProductDependencies = (
 				0912FE602D2DB8AB007CE5FF /* Modele */,
+				09AAB7912D49528F00B0F9FC /* Extension */,
 			);
 			productName = Console;
 			productReference = 09DE8BAB2D2C1978009E2E43 /* Console */;
@@ -262,10 +265,13 @@
 		09DE8BB32D2C1978009E2E43 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = F5N222DV42;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -273,10 +279,13 @@
 		09DE8BB42D2C1978009E2E43 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = F5N222DV42;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -308,6 +317,10 @@
 		0912FE602D2DB8AB007CE5FF /* Modele */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Modele;
+		};
+		09AAB7912D49528F00B0F9FC /* Extension */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Extension;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

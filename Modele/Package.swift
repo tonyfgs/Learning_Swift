@@ -11,6 +11,9 @@ let package = Package(
             name: "Modele",
             targets: ["Modele"]),
     ],
+    dependencies: [
+            .package(path: "../Extension")
+        ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
@@ -18,7 +21,7 @@ let package = Package(
             name: "Modele"),
         .testTarget(
             name: "ModeleTests",
-            dependencies: ["Modele"]
+            dependencies: ["Modele", "Extension"]
         ),
     ]
 )

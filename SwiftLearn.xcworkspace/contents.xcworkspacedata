@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:Extension">
+   </FileRef>
+   <FileRef
       location = "group:Console/Console.xcodeproj">
    </FileRef>
    <FileRef
