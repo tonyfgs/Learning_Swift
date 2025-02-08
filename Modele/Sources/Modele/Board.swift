@@ -11,11 +11,15 @@ import Foundation
 public struct Board {
 
 
-    public var rows: Int
-    public var columns: Int
-    public var grid: [[Piece]]
+    private var rows: Int
+    private var columns: Int
+    private var grid: [[Piece]]
     
-   
+    public func getRows() -> Int { return rows }
+    public func getColumns() -> Int { return columns }
+    public func getGrid() ->[[Piece]] { return grid }
+    
+ 
     
     public init?(rowCount: Int, columnCount: Int) {
         
@@ -51,7 +55,6 @@ public struct Board {
     public mutating func insertPiece(column: Int, owner: Owner) {
         
         guard column >= 0 && column < columns else {
-            print("Colonne invalide")
             return
         }
         
@@ -70,7 +73,6 @@ public struct Board {
         var currentOwner: Owner = owner
 
         guard row >= 0 && row < rows else {
-            print("Ligne invalide")
             return
         }
         
@@ -100,7 +102,6 @@ public struct Board {
         var currentOwner: Owner = owner
 
         guard row >= 0 && row < rows else {
-            print("Ligne invalide")
             return
         }
         
@@ -130,12 +131,10 @@ public struct Board {
         
         
         guard column >= 0 && column < columns else {
-            print("Colonne invalide")
             return
         }
         
         guard row >= 0 && row < rows else {
-            print("Ligne invalide")
             return
         }
         
@@ -144,7 +143,6 @@ public struct Board {
             grid[row][column] = Piece(owner: owner)
             return
         }
-        print("Case déjà remplit par " , grid[row][column].owner)
         return
         
     }
@@ -153,7 +151,6 @@ public struct Board {
     public mutating func removePiece(column: Int) {
         
         guard column >= 0 && column < columns else {
-            print("Colonne invalide")
             return
         }
         

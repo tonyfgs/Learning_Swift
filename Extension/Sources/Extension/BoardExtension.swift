@@ -1,23 +1,23 @@
-// The Swift Programming Language
-// https://docs.swift.org/swift-book
+//
+//  File.swift
+//  Extension
+//
+//  Created by Fages Tony  on 01/02/2025.
+//
 
+import Foundation
 import Modele
 
 extension Board: @retroactive CustomStringConvertible {
-  
     public var description: String {
-        get {
-              var currentcase: String = ""
-              
-              for e in grid {
-                  for c in e {
-                      currentcase.append(c.description + " ")
-                  }
-                  currentcase.append("\n")
-               }
-              return currentcase
+        var currentcase: String = ""
+                 
+        for e in getGrid() {
+             for c in e {
+                 currentcase.append(c.description + " ")
+             }
+             currentcase.append("\n")
           }
+         return currentcase
     }
-    
-    
 }

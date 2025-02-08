@@ -5,28 +5,25 @@
 //  Created by Fages Tony  on 13/01/2025.
 //
 
-
 protocol Rules {
     
-    var moveHistory: [MoveFIR] { get set }
+    var moveHistory: [Move] { get set }
     
-    
-    
-    func createBoard(rows: Int, columns: Int) -> Board?
+    func createBoard() -> Board?
     
     func boardIsValid(board: Board) -> Bool
     
-    func moveIsValide(move :MoveFIR, board: Board) -> Bool
+    func moveIsValide(move :Move, board: Board) -> Bool
     
-    func allowedToMove(owner: Owner, board: Board) -> [MoveFIR]
+    func allowedToMove(owner: Owner, board: Board) -> [Move]
 
     func nextPlayer(currentPlayer: Owner) -> Owner
     
-    func checkGameState(move : MoveFIR, board: Board) -> GameResult
+    func checkGameState(move : Move, board: Board) -> GameResult
     
-    mutating func addMoveToHistoric(move: MoveFIR, board: Board)
+    mutating func addMoveToHistoric(move: Move, board: Board)
     
-    mutating func getLastMove() -> MoveFIR?
+    mutating func getLastMove() -> Move?
         
     mutating func resetHistoric()
 }

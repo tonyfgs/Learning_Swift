@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct MoveFIR {
+public struct Move {
     
     public let column: Int
     public let row: Int
@@ -18,5 +18,5 @@ public struct MoveFIR {
         self.owner = owner
         self.row = row
     }
-    
+
 }

@@ -9,6 +9,7 @@ import Foundation
 import Modele
 import Extension
 
+let notificationCenter = NotificationCenter.default
 
 func testInitGrid(rowCount: Int, columnCount: Int){
     
@@ -120,7 +121,7 @@ func testRulesFIR(rowCount: Int, columnCount: Int) {
   
     var rules = FourInRow()
     print("\n Initialisation du plateau")
-    guard var board = rules.createBoard(rows: rowCount, columns: columnCount) else {
+    guard var board = rules.createBoard() else {
         print("Échec de la création du plateau")
         return
     }
@@ -175,7 +176,7 @@ func testRulesFIR(rowCount: Int, columnCount: Int) {
     }
     
     print("\nHistorique des mouvements")
-    let move = MoveFIR(column: 0, row: 0, owner: .player1)
+    let move = Move(column: 0, row: 0, owner: .player1)
     rules.addMoveToHistoric(move: move, board: board)
     if let lastMove = rules.getLastMove() {
         print("Dernier mouvement enregistré : ", lastMove)
@@ -194,7 +195,71 @@ func testRulesFIR(rowCount: Int, columnCount: Int) {
 }
 
 
+
+func moveTextEscaping(allowedMoves: [Move], completion:@escaping (Move?) -> Void){
+    print("Select a column in: \(allowedMoves.map { $0.column })")
+
+      if let input = readLine(), let column = Int(input),
+         let move = allowedMoves.first(where: { $0.column == column }) {
+          completion(move)
+      } else {
+          print("Invalid move, try again")
+          completion(nil)
+      }
+}
+
+
+func testGame(){
+    let rules: FourInRow = FourInRow()
+    var players: [Player] = []
+    players.append(HumanPlayer(name: "Mr Garrison", owner: .player1, moveProvider: moveTextEscaping))
+    players.append(RandomPlayer(name: "Terrance et Philippe", owner: .player2))
+    let game: GameFIR = GameFIR(rules: rules, players: players)
+    
+    game.gameStartNotification = {
+        print("Game Start 🎮🎮")
+    }
+    game.playerPlayed = { player in
+        print(player.getName() + " played")
+        
+    }
+    
+    game.displayBoard = { board in
+        print(board)
+    }
+    
+    game.displayMove = {player, move in
+        print(player.getName(),"played", move )
+    }
+
+    game.start()
+    
+  
+
+  
+}
+
+notificationCenter.addObserver(
+    forName: Notification.Name("Win"),
+    object: nil,
+    queue: nil 
+) { notification in
+    if let winnerName = notification.userInfo?["winner"] as? String {
+           print("🏆 Game Over, the winner is " + winnerName)
+       }
+}
+
+notificationCenter.addObserver(
+    forName: Notification.Name("Draw"),
+    object: nil,
+    queue: nil
+) { notification in
+    print("🤝 Game Over, it's a draw")
+}
+
+
+testGame()
 //testInitGrid(rowCount: 6, columnCount: 7)
 //testLeftSide()
 //testRightSide()
-testRulesFIR(rowCount: 6, columnCount: 7)
+//testRulesFIR(rowCount: 6, columnCount: 7)
