@@ -8,6 +8,7 @@
 import Foundation
 
 public struct FourInRow : Rules{
+    
     public var moveHistory: [Move]
         
     private let columnsFIR: Int
@@ -171,16 +172,18 @@ public struct FourInRow : Rules{
              }
          }
          return true
-         
      }
+    
+    public mutating func insertPieceInBoard(move: Move, board: Board, player: Player) -> Board {
+        var board = board
+        board.insertPiece(column: move.column, owner: player.getOwner())
+        return board
+    }
      
 
     public mutating func addMoveToHistoric(move: Move, board: Board) {
-        let res: Bool = moveIsValide(move: move, board: board)
         
-        if res {
             moveHistory.append(move)
-        }
     }
     
     public mutating func getLastMove() -> Move? {

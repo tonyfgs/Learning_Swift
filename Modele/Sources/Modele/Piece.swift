@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Piece {
+public struct Piece: Codable {
     
    
     public var owner : Owner

@@ -8,7 +8,7 @@
 import Foundation
 
 
-public struct Board {
+public struct Board: Codable {
 
 
     private var rows: Int

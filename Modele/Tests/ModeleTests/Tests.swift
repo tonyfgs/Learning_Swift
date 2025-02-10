@@ -1,6 +1,7 @@
 //
 //  1_TP-Test.swift
 import Testing
+import XCTest
 @testable import Modele
 import Extension
 
@@ -473,10 +474,7 @@ let columnsFIR: Int = 6
         rulesFIR.addMoveToHistoric(move: .init(column: 2, row: 2, owner: .player1), board: board)
         
         #expect(rulesFIR.moveHistory.count == 1)
-        
-        rulesFIR.addMoveToHistoric(move: .init(column: 9, row: 2, owner: .player1), board: board)
-        
-        #expect(rulesFIR.moveHistory.count == 1)
+    
     }
     
     @Test func testGetLastMove() async throws {
@@ -619,7 +617,7 @@ struct PlayerTests {
     @Test("Test human move selection with multiple options", arguments: [3, 5, 7])
      func testHumanMoveSelectionMultipleOptions(optionCount: Int) async throws {
          let player: HumanPlayer = HumanPlayer(name: "Louis", owner: .player1, moveProvider: { allowedMoves, completion in
-             completion(allowedMoves.randomElement()) // Simule un choix aléatoire
+             completion(allowedMoves.randomElement()) 
          })
 
          var allowedMoves: [Move] = rulesFIR.allowedToMove(owner: player.getOwner(), board: self.board!)

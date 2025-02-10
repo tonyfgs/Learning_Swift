@@ -212,51 +212,41 @@ func moveTextEscaping(allowedMoves: [Move], completion:@escaping (Move?) -> Void
 func testGame(){
     let rules: FourInRow = FourInRow()
     var players: [Player] = []
-    players.append(HumanPlayer(name: "Mr Garrison", owner: .player1, moveProvider: moveTextEscaping))
+    //players.append(HumanPlayer(name: "Mr Garrison", owner: .player1, moveProvider: moveTextEscaping))
     players.append(RandomPlayer(name: "Terrance et Philippe", owner: .player2))
-    let game: GameFIR = GameFIR(rules: rules, players: players)
+    players.append(RandomPlayer(name: "Cartman", owner: .player1))
+
+    let game: Game = Game(rules: rules, players: players)
     
-    game.gameStartNotification = {
+    addCallBackMesssage(game: game)
+    game.start()
+}
+
+
+func addCallBackMesssage(game: Game) {
+    game.addGameStartNotificationCallback {
         print("Game Start 🎮🎮")
     }
-    game.playerPlayed = { player in
+    game.addPlayerPlayedCallback { player in
         print(player.getName() + " played")
-        
     }
-    
-    game.displayBoard = { board in
+    game.addSaveBoardCallback { board in
+        // Sauvegarde du board ici
+    }
+    game.addDisplayBoardCallback { board in
         print(board)
     }
-    
-    game.displayMove = {player, move in
-        print(player.getName(),"played", move )
+    game.addDisplayMoveCallback { player, move in
+        print(player.getName(), "played", move)
+    }
+    game.addDisplayDrawCallback { gameResult in
+        print("It's a draw")
+    }
+    game.addDisplayWinnerCallback { player, gameResult in
+        print(player.description, "is the winner 🏆🥇")
     }
 
-    game.start()
-    
-  
-
-  
 }
-
-notificationCenter.addObserver(
-    forName: Notification.Name("Win"),
-    object: nil,
-    queue: nil 
-) { notification in
-    if let winnerName = notification.userInfo?["winner"] as? String {
-           print("🏆 Game Over, the winner is " + winnerName)
-       }
-}
-
-notificationCenter.addObserver(
-    forName: Notification.Name("Draw"),
-    object: nil,
-    queue: nil
-) { notification in
-    print("🤝 Game Over, it's a draw")
-}
-
 
 testGame()
 //testInitGrid(rowCount: 6, columnCount: 7)

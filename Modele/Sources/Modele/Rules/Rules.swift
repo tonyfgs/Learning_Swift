@@ -5,7 +5,7 @@
 //  Created by Fages Tony  on 13/01/2025.
 //
 
-protocol Rules {
+public protocol Rules {
     
     var moveHistory: [Move] { get set }
     
@@ -20,6 +20,8 @@ protocol Rules {
     func nextPlayer(currentPlayer: Owner) -> Owner
     
     func checkGameState(move : Move, board: Board) -> GameResult
+    
+    mutating func insertPieceInBoard(move : Move, board: Board, player: Player) -> Board
     
     mutating func addMoveToHistoric(move: Move, board: Board)
     

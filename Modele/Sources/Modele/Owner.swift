@@ -8,7 +8,7 @@
 import Foundation
 
 
-public enum Owner : CaseIterable {
+public enum Owner : CaseIterable, Codable {
     case none
     case player1
     case player2
