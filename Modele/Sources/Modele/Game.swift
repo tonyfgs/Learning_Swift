@@ -44,7 +44,7 @@ public class Game {
                currentPlayer = findNextPlayer(currentPlayer: currentPlayer)
 
                board = playerInsertAPiece(board: board, currentPlayer: currentPlayer)
-
+               notifyCallbacks(list: saveBoard, param: board)
                notifyCallbacks(list: displayBoard, param: board)
 
                gameState = rules.checkGameState(move: rules.getLastMove()!, board: board)

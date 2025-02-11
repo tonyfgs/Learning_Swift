@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0912FE612D2DB8AB007CE5FF /* Modele in Frameworks */ = {isa = PBXBuildFile; productRef = 0912FE602D2DB8AB007CE5FF /* Modele */; };
+		093A95CA2D5A972C00D18714 /* Persistance in Frameworks */ = {isa = PBXBuildFile; productRef = 093A95C92D5A972C00D18714 /* Persistance */; };
 		09AAB7922D49528F00B0F9FC /* Extension in Frameworks */ = {isa = PBXBuildFile; productRef = 09AAB7912D49528F00B0F9FC /* Extension */; };
 /* End PBXBuildFile section */
 
@@ -40,6 +41,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				093A95CA2D5A972C00D18714 /* Persistance in Frameworks */,
 				09AAB7922D49528F00B0F9FC /* Extension in Frameworks */,
 				0912FE612D2DB8AB007CE5FF /* Modele in Frameworks */,
 			);
@@ -94,6 +96,7 @@
 			packageProductDependencies = (
 				0912FE602D2DB8AB007CE5FF /* Modele */,
 				09AAB7912D49528F00B0F9FC /* Extension */,
+				093A95C92D5A972C00D18714 /* Persistance */,
 			);
 			productName = Console;
 			productReference = 09DE8BAB2D2C1978009E2E43 /* Console */;
@@ -317,6 +320,10 @@
 		0912FE602D2DB8AB007CE5FF /* Modele */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Modele;
+		};
+		093A95C92D5A972C00D18714 /* Persistance */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Persistance;
 		};
 		09AAB7912D49528F00B0F9FC /* Extension */ = {
 			isa = XCSwiftPackageProductDependency;

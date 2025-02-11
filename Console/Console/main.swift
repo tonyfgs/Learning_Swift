@@ -8,8 +8,10 @@
 import Foundation
 import Modele
 import Extension
+import Persistance
 
-let notificationCenter = NotificationCenter.default
+var persistance: Persistance = try Persistance()
+
 
 func testInitGrid(rowCount: Int, columnCount: Int){
     
@@ -231,7 +233,7 @@ func addCallBackMesssage(game: Game) {
         print(player.getName() + " played")
     }
     game.addSaveBoardCallback { board in
-        // Sauvegarde du board ici
+       saveBoard(board: board)
     }
     game.addDisplayBoardCallback { board in
         print(board)
@@ -245,10 +247,24 @@ func addCallBackMesssage(game: Game) {
     game.addDisplayWinnerCallback { player, gameResult in
         print(player.description, "is the winner 🏆🥇")
     }
+    
+ 
+}
 
+
+func saveBoard(board: Board){
+    persistance.saveGame(board: board)
+}
+
+func testload() {
+    let loadedBoard : [Board] = persistance.loadGame()
+    for board in loadedBoard {
+        print(board)
+    }
 }
 
 testGame()
+testload()
 //testInitGrid(rowCount: 6, columnCount: 7)
 //testLeftSide()
 //testRightSide()

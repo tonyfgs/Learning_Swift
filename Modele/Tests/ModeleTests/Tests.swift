@@ -516,6 +516,66 @@ let columnsFIR: Int = 6
         
         #expect(movereceived == nil)
     }
+    
+    
+
+}
+
+final class TestFourInRow: XCTestCase {
+
+    let rowsFIR: Int = 7
+    let columnsFIR: Int = 6
+
+    func testPerformanceInsertManyPieces() {
+        let board = Board(rowCount: rowsFIR, columnCount: columnsFIR)
+
+        guard var board else {
+            return
+        }
+
+        measure {
+            for _ in 0..<1000 {
+                board.insertPiece(column: Int.random(in: 0..<columnsFIR), owner: .player1)
+            }
+        }
+    }
+
+    func testPerformanceRemoveColumnPieces() {
+        let board = Board(rowCount: rowsFIR, columnCount: columnsFIR)
+
+        guard var board else {
+            return
+        }
+
+        let columnToTest = 3
+
+        for _ in 0..<rowsFIR {
+            board.insertPiece(column: columnToTest, owner: .player1)
+        }
+
+        measure {
+            for _ in 0..<rowsFIR {
+                board.removePiece(column: columnToTest)
+            }
+        }
+    }
+
+    func testPerformanceCountPieces() {
+        let board = Board(rowCount: rowsFIR, columnCount: columnsFIR)
+
+        guard var board else {
+            return
+        }
+
+        for _ in 0..<100 {
+            board.insertPiece(column: Int.random(in: 0..<columnsFIR), owner: .player1)
+            board.insertPiece(column: Int.random(in: 0..<columnsFIR), owner: .player2)
+        }
+
+        measure {
+            _ = board.countPieceFromAllPlayer()
+        }
+    }
 }
 
 
