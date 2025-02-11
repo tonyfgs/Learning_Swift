@@ -67,7 +67,6 @@ public class Game {
                    if let move = move, self.rules.moveIsValide(move: move, board: board) {
                        board = self.rules.insertPieceInBoard(move: move, board: board, player: currentPlayer)
 
-                       self.notifyCallbacks(list: self.playerPlayed, param: self.currentPlayer)
                        self.notifyCallbacks(list: self.displayMove, param1: self.currentPlayer, param2: move)
                        self.rules.addMoveToHistoric(move: move, board: board)
                        self.notifyCallbacks(list: self.saveBoard, param: board)

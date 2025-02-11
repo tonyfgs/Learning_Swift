@@ -210,13 +210,47 @@ func moveTextEscaping(allowedMoves: [Move], completion:@escaping (Move?) -> Void
       }
 }
 
+func testGame() {
+    print("Please choose a game mode:")
+    print("1. Human vs Human")
+    print("2. IA vs Human")
+    print("3. IA vs IA")
+    
+    if let choice = readLine() {
+        switch choice {
+        case "1":
+            startGame(gameMode: 1)
+        case "2":
+            startGame(gameMode: 2)
+        case "3":
+            startGame(gameMode: 3)
+        default:
+            print("Invalid choice. Please enter 1, 2, or 3.")
+        }
+    }
+    askForSeeAgain()
+}
 
-func testGame(){
+
+
+func startGame(gameMode: Int) {
     let rules: FourInRow = FourInRow()
     var players: [Player] = []
-    //players.append(HumanPlayer(name: "Mr Garrison", owner: .player1, moveProvider: moveTextEscaping))
-    players.append(RandomPlayer(name: "Terrance et Philippe", owner: .player2))
-    players.append(RandomPlayer(name: "Cartman", owner: .player1))
+
+    switch gameMode {
+    case 1:
+        players.append(HumanPlayer(name: "Cartman", owner: .player1, moveProvider: moveTextEscaping))
+        players.append(HumanPlayer(name: "Kenny", owner: .player2, moveProvider: moveTextEscaping))
+    case 2:
+        players.append(RandomPlayer(name: "Terrance et Phillip", owner: .player2))
+        players.append(HumanPlayer(name: "Cartman", owner: .player1, moveProvider: moveTextEscaping))
+    case 3:
+        players.append(RandomPlayer(name: "Terrance et Phillip", owner: .player1))
+        players.append(RandomPlayer(name: "Mr. Garrison", owner: .player2))
+    default:
+        print("Invalid game mode")
+        return
+    }
 
     let game: Game = Game(rules: rules, players: players)
     
@@ -224,16 +258,15 @@ func testGame(){
     game.start()
 }
 
-
 func addCallBackMesssage(game: Game) {
     game.addGameStartNotificationCallback {
         print("Game Start 🎮🎮")
     }
     game.addPlayerPlayedCallback { player in
-        print(player.getName() + " played")
+        print("It's " + player.getName() + " turn")
     }
     game.addSaveBoardCallback { board in
-       saveBoard(board: board)
+        saveBoard(board: board)
     }
     game.addDisplayBoardCallback { board in
         print(board)
@@ -247,9 +280,25 @@ func addCallBackMesssage(game: Game) {
     game.addDisplayWinnerCallback { player, gameResult in
         print(player.description, "is the winner 🏆🥇")
     }
-    
- 
 }
+
+func askForSeeAgain() {
+    print("Do you want see this game again  ? :")
+    print("1. yes")
+    print("2. no")
+    
+    if let choice = readLine() {
+        switch choice {
+        case "1":
+            testload()
+        case "2":
+            return
+        default:
+            print("Invalid choice. Please enter 1, 2.")
+        }
+    }
+}
+
 
 
 func saveBoard(board: Board){
@@ -264,7 +313,7 @@ func testload() {
 }
 
 testGame()
-testload()
+//testload()
 //testInitGrid(rowCount: 6, columnCount: 7)
 //testLeftSide()
 //testRightSide()
